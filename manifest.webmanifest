@@ -1,0 +1,17 @@
+{
+  "name": "Espaço de Estudo",
+  "short_name": "Estudo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7fbff",
+  "theme_color": "#dceeff",
+  "description": "Aplicativo de estudos com matérias, exercícios e organização.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

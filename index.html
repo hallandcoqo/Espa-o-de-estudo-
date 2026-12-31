@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dceeff">
+  <title>Espaço de Estudo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{--blue:#3986ce;--pale:#edf6ff;--ink:#203044;--muted:#65758a}
+    *{box-sizing:border-box} body{margin:0;background:#f7fbff;color:var(--ink);font:16px system-ui,-apple-system,sans-serif}
+    header{background:white;padding:18px 18px 14px;border-bottom:1px solid #e4edf7;position:sticky;top:0;z-index:2}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--blue);font-size:20px}
+    .logo{width:42px;height:42px;border-radius:14px;background:#dceeff;display:grid;place-items:center;font-size:23px}
+    main{max-width:720px;margin:auto;padding:18px}
+    h1{font-size:25px;margin:12px 0 4px} .sub{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    button,.tile{border:0;border-radius:17px;background:var(--pale);padding:16px;text-align:left;color:var(--ink);font:inherit}
+    button{cursor:pointer} .tile b{display:block;margin-top:8px}.tile span{font-size:25px}
+    .panel{background:white;border:1px solid #e5edf6;border-radius:18px;padding:16px;margin:14px 0}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    select,input,textarea{width:100%;padding:12px;border:1px solid #cfdae7;border-radius:12px;font:inherit;background:white}
+    label{display:block;font-weight:650;margin:12px 0 6px}
+    .primary{background:var(--blue);color:white;text-align:center;font-weight:700;padding:12px 16px;border-radius:12px}
+    .secondary{background:#eaf3fc;color:#286ca9;text-align:center;padding:11px 14px;border-radius:12px}
+    .muted{color:var(--muted);font-size:14px}.answer{display:block;width:100%;margin:8px 0;text-align:left;background:#f1f7fd}
+    .hidden{display:none}.bottom{display:flex;justify-content:space-around;gap:8px;position:sticky;bottom:0;background:white;padding:10px;border-top:1px solid #e4edf7}
+    .bottom button{background:white;text-align:center;padding:8px;font-size:13px}
+    @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">📚</div>Espaço de Estudo</div></header>
+<main>
+  <section id="home">
+    <h1>Olá! 👋</h1><p class="sub">O que vamos aprender hoje?</p>
+    <div class="panel"><b>Minha série</b><p class="muted">Escolha seu ano para adaptar os estudos.</p>
+      <select id="grade" aria-label="Ano escolar">
+        <option>1º ano</option><option>2º ano</option><option>3º ano</option><option>4º ano</option><option selected>5º ano</option><option>6º ano</option><option>7º ano</option><option>8º ano</option><option>9º ano</option>
+      </select>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="show('subjects')"><span>📘</span><b>Matérias</b><small class="muted">Escolha o conteúdo</small></button>
+      <button class="tile" onclick="show('practice')"><span>✏️</span><b>Exercícios</b><small class="muted">Pratique e confira</small></button>
+      <button class="tile" onclick="show('schedule')"><span>🗓️</span><b>Cronograma</b><small class="muted">Organize a semana</small></button>
+      <button class="tile" onclick="show('notes')"><span>📝</span><b>Anotações</b><small class="muted">Guarde suas ideias</small></button>
+      <button class="tile" onclick="show('cards')"><span>🧠</span><b>Flashcards</b><small class="muted">Revise aprendendo</small></button>
+      <button class="tile" onclick="show('performance')"><span>⭐</span><b>Meu desempenho</b><small class="muted">Veja seus acertos</small></button>
+    </div>
+  </section>
+
+  <section id="subjects" class="hidden">
+    <h1>Matérias</h1><p class="sub">Conteúdos para o <span class="gradeLabel">5º ano</span>.</p>
+    <div class="grid" id="subjectGrid"></div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <h1>Exercícios</h1><p class="sub">Questões de demonstração para o 5º ano.</p>
+    <div class="panel"><b>Matemática — operações</b><p>Quanto é 248 + 137?</p>
+      <button class="answer" onclick="check(this,false)">A) 375</button>
+      <button class="answer" onclick="check(this,true)">B) 385</button>
+      <button class="answer" onclick="check(this,false)">C) 395</button>
+      <p id="feedback" class="muted" aria-live="polite"></p>
+    </div>
+    <div class="panel"><b>Português — interpretação</b><p>Em um texto, o título geralmente apresenta:</p>
+      <button class="answer" onclick="simple(this,false)">A) O nome do autor sempre</button>
+      <button class="answer" onclick="simple(this,true)">B) Uma ideia sobre o assunto</button>
+      <button class="answer" onclick="simple(this,false)">C) O final da história</button>
+      <p class="muted" id="feedback2"></p>
+    </div>
+  </section>
+
+  <section id="schedule" class="hidden">
+    <h1>Cronograma</h1><p class="sub">Anote o que deseja estudar.</p>
+    <div class="panel"><label for="task">Atividade</label><input id="task" placeholder="Ex.: Revisar frações">
+      <label for="day">Dia</label><select id="day"><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option></select>
+      <button class="primary" style="width:100%;margin-top:12px" onclick="addTask()">Adicionar</button></div>
+    <div id="tasks"></div>
+  </section>
+
+  <section id="notes" class="hidden">
+    <h1>Minhas anotações</h1><p class="sub">Suas anotações ficam salvas neste aparelho.</p>
+    <div class="panel"><textarea id="note" rows="8" placeholder="Escreva seu resumo ou suas anotações..."></textarea><button class="primary" style="width:100%;margin-top:12px" onclick="saveNote()">Salvar anotação</button><p id="saved" class="muted"></p></div>
+  </section>
+
+  <section id="cards" class="hidden">
+    <h1>Flashcard</h1><p class="sub">Toque para revelar a resposta.</p>
+    <button class="panel" style="width:100%;text-align:center;min-height:150px" onclick="flipCard()"><div style="font-size:28px">🧠</div><b id="cardText">O que é uma fração?</b><p class="muted">Toque para virar</p></button>
+    <button class="secondary" onclick="nextCard()">Próximo cartão</button>
+  </section>
+
+  <section id="performance" class="hidden">
+    <h1>Meu desempenho</h1><div class="panel"><div style="font-size:34px">⭐ <b id="score">0</b></div><p class="muted">Respostas corretas nesta sessão de demonstração.</p></div>
+  </section>
+</main>
+<nav class="bottom">
+  <button onclick="show('home')">🏠<br>Início</button><button onclick="show('subjects')">📚<br>Matérias</button><button onclick="show('practice')">✏️<br>Exercícios</button><button onclick="show('schedule')">🗓️<br>Agenda</button>
+</nav>
+<script>
+const subjects=['Português','Matemática','História','Geografia','Ciências','Inglês','Redação'];
+const icons=['📖','➗','🏛️','🌎','🔬','🇬🇧','✍️'];
+document.getElementById('subjectGrid').innerHTML=subjects.map((s,i)=>`<button class="tile" onclick="alert('Você escolheu '+${JSON.stringify(s)}+'. Os conteúdos desta matéria poderão ser adicionados ao projeto.')"><span>${icons[i]}</span><b>${s}</b><small class="muted">Fácil • Médio • Difícil</small></button>`).join('');
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.gradeLabel').forEach(e=>e.textContent=document.getElementById('grade').value)}
+document.getElementById('grade').addEventListener('change',e=>localStorage.setItem('grade',e.target.value));
+const oldGrade=localStorage.getItem('grade');if(oldGrade)document.getElementById('grade').value=oldGrade;
+let score=0;function check(btn,ok){document.getElementById('feedback').textContent=ok?'Muito bem! 248 + 137 = 385.':'Ainda não. Some unidades, dezenas e centenas: 248 + 137 = 385.';if(ok){score++;document.getElementById('score').textContent=score} }
+function simple(btn,ok){document.getElementById('feedback2').textContent=ok?'Correto! O título ajuda a indicar o assunto do texto.':'Tente novamente. Pense na função do título.';if(ok){score++;document.getElementById('score').textContent=score}}
+function addTask(){let t=document.getElementById('task').value.trim();if(!t)return;let d=document.getElementById('day').value;let el=document.createElement('div');el.className='panel';el.textContent=d+' — '+t;document.getElementById('tasks').appendChild(el);document.getElementById('task').value=''}
+function saveNote(){localStorage.setItem('studyNote',document.getElementById('note').value);document.getElementById('saved').textContent='Anotação salva neste aparelho!'}
+document.getElementById('note').value=localStorage.getItem('studyNote')||'';
+let card=0;const cards=[['O que é uma fração?','É uma forma de representar partes de um todo.'],['Quanto é 5 × 6?','30.'],['O que é um substantivo?','É a palavra que dá nome a seres, lugares, objetos e ideias.']];
+function flipCard(){document.getElementById('cardText').textContent=cards[card][1]}
+function nextCard(){card=(card+1)%cards.length;document.getElementById('cardText').textContent=cards[card][0]}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
